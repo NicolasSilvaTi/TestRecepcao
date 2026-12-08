@@ -19,6 +19,7 @@
     body, html, .reveal, .reveal-viewport {
       background-color: #eda84f !important;
     }
+
     body, html {
       width: 100%;
       height: 100%;
@@ -26,33 +27,56 @@
       font-family: 'Ubuntu', sans-serif, system-ui;
     }
 
-    /* Área dos Slides */
+    /* Área total de exibição acima da barra inferior */
     .reveal {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
       width: 100vw !important;
       height: calc(100vh - 80px) !important;
       background-color: #eda84f !important;
     }
 
-    /* Mover a caixa principal de slides do Reveal.js para baixo */
     .reveal .slides {
-      top: 5% !important; /* Aumente este valor (ex: 55%, 58%) para descer mais */
+      position: relative !important;
+      width: 100% !important;
+      height: 100% !important;
+      inset: 0 !important;
+      transform: none !important;
     }
 
     .reveal .slides section {
-      padding: 0 !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      height: 100% !important;
-    }
-
-     .reveal section img {
-      max-width: 100% !important;
-      max-height: calc(100vh - 80px) !important;
+      position: absolute !important;
+      inset: 0 !important;
       width: 100% !important;
       height: 100% !important;
-      object-fit: contain;
-      margin: auto !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      display: block !important; /* Sem centralização automática */
+    }
+
+    /* =================================================================
+       CONTROLE MANUAL MILIMÉTRICO DOS SLIDES (EDITE AQUI)
+       ================================================================= */
+    .reveal section img {
+      position: absolute !important;
+      margin: 0 !important;
+      max-width: none !important;
+      max-height: none !important;
+
+      /* 1. POSIÇÃO VERTICAL (Distância do topo da tela) */
+      top: 20px !important;
+
+      /* 2. POSIÇÃO HORIZONTAL (Distância da borda esquerda da tela) */
+      left: 40px !important;
+
+      /* 3. DIMENSÕES EXATAS DO SLIDE */
+      width: calc(100vw - 80px) !important;   /* Pode usar px fixo (ex: 1840px) ou vw */
+      height: calc(100vh - 120px) !important; /* Pode usar px fixo (ex: 900px) ou vh */
+
+      /* 4. ENCAIXE DA IMAGEM ('fill' estica exato; 'contain' mantém proporção) */
+      object-fit: contain !important;
+
       border: none !important;
       box-shadow: none !important;
     }
@@ -207,6 +231,7 @@
       <section><img src="slide7.png" alt="Slide 7"></section>
       <section><img src="slide8.png" alt="Slide 8"></section>
       <section><img src="slide9.png" alt="Slide 9"></section>
+    </div>
   </div>
 
   <!-- BARRA INFERIOR COMPLETA -->
@@ -252,13 +277,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
   
   <script>
-    // Inicialização dos Slides
+    // Inicialização dos Slides com layout automático desativado
     Reveal.initialize({
-      width: "90%",
-      height: "92,5%",
-      margin: 0,
-      minScale: 1,
-      maxScale: 1,
+      disableLayout: true,
       autoSlide: 15000,
       loop: true,
       controls: false,
